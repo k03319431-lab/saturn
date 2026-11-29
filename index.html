@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🪐 Saturn — Ultra Realistic CSS</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ██████╗  █████╗ ████████╗██╗   ██╗██████╗ ███╗   ██╗
+  ██╔════╝ ██╔══██╗╚══██╔══╝██║   ██║██╔══██╗████╗  ██║
+  ╚█████╗  ███████║   ██║   ██║   ██║██████╔╝██╔██╗ ██║
+   ╚═══██╗ ██╔══██║   ██║   ██║   ██║██╔══██╗██║╚██╗██║
+  ██████╔╝██║  ██║   ██║   ╚██████╔╝██║  ██║██║ ╚████║
+  ╚═════╝ ╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
+   ULTRA REALISTIC SATURN — CSS ONLY
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 001 — RESET                                       ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 002 — HTML & BODY                                 ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+html {
+  font-size: 16px;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Sarabun', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  background: #000;
+  color: #e8d8b0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+  cursor: crosshair;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 003 — ROOT VARIABLES                              ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* ─────────────────────────────────────────────
+     SATURN ATMOSPHERE — 24 color stops
+     Sampled from Cassini / Hubble imagery
+     ───────────────────────────────────────────── */
+  --atm-pole-n:        #f5ebd0;
+  --atm-pole-n-soft:   #ead9b8;
+  --atm-high-band:     #e5d3ac;
+  --atm-band-1:        #dccb9e;
+  --atm-band-2:        #d4c09a;
+  --atm-band-3:        #cbb994;
+  --atm-band-4:        #c4ad7e;
+  --atm-band-5:        #bca677;
+  --atm-band-6:        #b8a278;
+  --atm-band-7:        #b09a70;
+  --atm-band-8:        #ab9468;
+  --atm-band-9:        #a89064;
+  --atm-eq-1:          #a28860;
+  --atm-eq-2:          #9a8558;
+  --atm-eq-3:          #93804f;
+  --atm-eq-4:          #8a7448;
+  --atm-low-band-1:    #826e42;
+  --atm-low-band-2:    #7a663c;
+  --atm-low-band-3:    #705c38;
+  --atm-low-band-4:    #63512f;
+  --atm-pole-s:        #554428;
+  --atm-pole-s-soft:   #4a3d28;
+  --atm-shadow-edge:   #302618;
+  --atm-deep-shadow:   #1a1410;
+
+  /* ─────────────────────────────────────────────
+     SATURN LIMB — Edge darkening
+     ───────────────────────────────────────────── */
+  --limb-light:        rgba(255, 250, 230, 0.95);
+  --limb-light-soft:   rgba(250, 240, 215, 0.70);
+  --limb-mid:          rgba(240, 225, 190, 0.40);
+  --limb-dark:         rgba(90, 75, 50, 0.35);
+  --limb-shadow:       rgba(50, 40, 25, 0.65);
+  --limb-deep:         rgba(20, 15, 8, 0.90);
+  --limb-void:         rgba(10, 7, 4, 0.98);
+
+  /* ─────────────────────────────────────────────
+     RING SYSTEM — 7 rings + gaps
+     ───────────────────────────────────────────── */
+  --ring-d-faint:      rgba(200, 185, 150, 0.15);
+  --ring-d-mid:        rgba(185, 170, 135, 0.25);
+  --ring-c-light:      rgba(220, 205, 170, 0.50);
+  --ring-c-mid:        rgba(200, 185, 150, 0.55);
+  --ring-c-dark:       rgba(160, 140, 105, 0.45);
+  --ring-b-brightest:  rgba(246, 238, 220, 0.98);
+  --ring-b-bright:     rgba(240, 228, 200, 0.95);
+  --ring-b-mid:        rgba(224, 208, 170, 0.92);
+  --ring-b-soft:       rgba(200, 184, 148, 0.85);
+  --ring-b-dark:       rgba(170, 150, 110, 0.72);
+  --ring-cassini:      rgba(8, 6, 4, 0.95);
+  --ring-cassini-soft: rgba(30, 24, 15, 0.70);
+  --ring-a-bright:     rgba(238, 228, 205, 0.85);
+  --ring-a-mid:        rgba(222, 210, 180, 0.80);
+  --ring-a-soft:       rgba(190, 175, 140, 0.65);
+  --ring-a-dark:       rgba(150, 135, 100, 0.50);
+  --ring-encke:        rgba(15, 12, 8, 0.72);
+  --ring-f-thin:       rgba(240, 230, 210, 0.55);
+  --ring-f-glow:       rgba(232, 216, 176, 0.65);
+  --ring-g-faint:      rgba(200, 184, 150, 0.20);
+  --ring-e-halo:       rgba(180, 165, 130, 0.10);
+
+  /* ─────────────────────────────────────────────
+     SHADOWS
+     ───────────────────────────────────────────── */
+  --shadow-penumbra:   rgba(10, 8, 5, 0.55);
+  --shadow-umbra:      rgba(5, 4, 2, 0.90);
+  --shadow-deep:       rgba(2, 1, 1, 0.98);
+
+  /* ─────────────────────────────────────────────
+     SIZING — Master controls
+     ───────────────────────────────────────────── */
+  --planet-size:       min(380px, 48vw);
+  --ring-width-ratio:  2.65;
+  --ring-system-size:  calc(var(--planet-size) * var(--ring-width-ratio));
+  --ring-tilt-z:       -20deg;
+  --ring-tilt-x:       74deg;
+  --planet-tilt-x:     8deg;
+  --planet-tilt-z:     2deg;
+
+  /* ─────────────────────────────────────────────
+     ANIMATION DURATIONS
+     ───────────────────────────────────────────── */
+  --dur-twinkle-1:     6s;
+  --dur-twinkle-2:     4s;
+  --dur-twinkle-3:     2.5s;
+  --dur-glow:          8s;
+  --dur-float:         10s;
+  --dur-flare:         5s;
+  --dur-moon-titan:    90s;
+  --dur-moon-rhea:     65s;
+  --dur-moon-dione:    55s;
+  --dur-moon-tethys:   48s;
+  --dur-moon-iapetus:  78s;
+  --dur-breathe:       12s;
+
+  /* ─────────────────────────────────────────────
+     Z-INDEX
+     ───────────────────────────────────────────── */
+  --z-stars-far:       1;
+  --z-stars-mid:       2;
+  --z-stars-near:      3;
+  --z-milky-way:       4;
+  --z-nebula:          5;
+  --z-moons:           6;
+  --z-ring-back:       8;
+  --z-planet-shadow:   9;
+  --z-planet:          10;
+  --z-ring-front:      12;
+  --z-ring-shadow:     13;
+  --z-lens-flare:      20;
+  --z-ambient-glow:    25;
+  --z-caption:         30;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 004 — STARFIELD LAYER 1 (Distant)                ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.starfield-far {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stars-far);
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    radial-gradient(0.5px 0.5px at 1% 3%,    #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 2% 8%,    #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 3% 15%,   #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 4% 23%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 5% 31%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 6% 39%,   #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 7% 47%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 8% 55%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 9% 63%,   #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 10% 71%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 11% 79%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 12% 87%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 13% 95%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 14% 12%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 15% 28%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 16% 44%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 17% 60%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 18% 76%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 19% 92%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 20% 8%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 21% 24%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 22% 40%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 23% 56%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 24% 72%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 25% 88%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 26% 4%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 27% 20%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 28% 36%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 29% 52%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 30% 68%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 31% 84%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 32% 0%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 33% 16%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 34% 32%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 35% 48%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 36% 64%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 37% 80%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 38% 96%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 39% 12%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 40% 28%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 41% 44%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 42% 60%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 43% 76%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 44% 92%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 45% 8%,   #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 46% 24%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 47% 40%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 48% 56%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 49% 72%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 50% 88%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 51% 4%,   #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 52% 20%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 53% 36%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 54% 52%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 55% 68%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 56% 84%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 57% 0%,   #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 58% 16%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 59% 32%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 60% 48%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 61% 64%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 62% 80%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 63% 96%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 64% 12%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 65% 28%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 66% 44%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 67% 60%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 68% 76%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 69% 92%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 70% 8%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 71% 24%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 72% 40%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 73% 56%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 74% 72%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 75% 88%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 76% 4%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 77% 20%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 78% 36%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 79% 52%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 80% 68%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 81% 84%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 82% 0%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 83% 16%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 84% 32%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 85% 48%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 86% 64%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 87% 80%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 88% 96%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 89% 12%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 90% 28%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 91% 44%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 92% 60%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 93% 76%,  #eeeeee, transparent),
+    radial-gradient(0.5px 0.5px at 94% 92%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 95% 8%,   #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 96% 24%,  #dddddd, transparent),
+    radial-gradient(0.5px 0.5px at 97% 40%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 98% 56%,  #ffffff, transparent),
+    radial-gradient(0.5px 0.5px at 99% 72%,  #eeeeee, transparent);
+  opacity: 0.65;
+  animation: twinkleFar var(--dur-twinkle-1) ease-in-out infinite alternate;
+}
+
+@keyframes twinkleFar {
+  0%   { opacity: 0.45; }
+  100% { opacity: 0.75; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 005 — STARFIELD LAYER 2 (Medium)                 ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.starfield-mid {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stars-mid);
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 2% 11%,    #ffffff, transparent),
+    radial-gradient(1px 1px at 5% 27%,    #f0e6d0, transparent),
+    radial-gradient(1px 1px at 8% 43%,    #ffffff, transparent),
+    radial-gradient(1px 1px at 11% 59%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 14% 75%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 17% 91%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 20% 7%,    #f0e6d0, transparent),
+    radial-gradient(1px 1px at 23% 23%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 26% 39%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 29% 55%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 32% 71%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 35% 87%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 38% 3%,    #f0e6d0, transparent),
+    radial-gradient(1px 1px at 41% 19%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 44% 35%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 47% 51%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 50% 67%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 53% 83%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 56% 99%,   #f0e6d0, transparent),
+    radial-gradient(1px 1px at 59% 15%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 62% 31%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 65% 47%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 68% 63%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 71% 79%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 74% 95%,   #f0e6d0, transparent),
+    radial-gradient(1px 1px at 77% 11%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 80% 27%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 83% 43%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 86% 59%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 89% 75%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 92% 91%,   #f0e6d0, transparent),
+    radial-gradient(1px 1px at 95% 7%,    #ffffff, transparent),
+    radial-gradient(1px 1px at 98% 23%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 1% 63%,    #ffffff, transparent),
+    radial-gradient(1px 1px at 4% 79%,    #e8d8b0, transparent),
+    radial-gradient(1px 1px at 7% 95%,    #ffffff, transparent),
+    radial-gradient(1px 1px at 10% 19%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 13% 35%,   #f0e6d0, transparent),
+    radial-gradient(1px 1px at 16% 51%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 19% 67%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 22% 83%,   #e8d8b0, transparent),
+    radial-gradient(1px 1px at 25% 99%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 28% 15%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 31% 31%,   #f0e6d0, transparent),
+    radial-gradient(1px 1px at 34% 47%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 37% 63%,   #ffffff, transparent),
+    radial-gradient(1px 1px at 40% 79%,   #e8d8b0, transparent);
+  opacity: 0.85;
+  animation: twinkleMid var(--dur-twinkle-2) ease-in-out infinite alternate;
+}
+
+@keyframes twinkleMid {
+  0%   { opacity: 0.70; }
+  100% { opacity: 1.00; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 006 — STARFIELD LAYER 3 (Hero stars)             ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.starfield-near {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stars-near);
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 6% 18%,   #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 14% 42%,  #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 68%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 30% 22%,  #ffe8c0, transparent),
+    radial-gradient(1.5px 1.5px at 38% 82%,  #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 54% 62%,  #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 32%,  #ffe8c0, transparent),
+    radial-gradient(1.5px 1.5px at 70% 78%,  #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 18%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 86% 52%,  #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 94% 88%,  #ffe8c0, transparent),
+    radial-gradient(1.5px 1.5px at 3% 58%,   #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 11% 92%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 19% 8%,   #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 27% 48%,  #ffe8c0, transparent),
+    radial-gradient(1.5px 1.5px at 35% 72%,  #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 43% 28%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 51% 88%,  #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 59% 42%,  #ffe8c0, transparent),
+    radial-gradient(1.5px 1.5px at 67% 8%,   #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 75% 58%,  #fff8e0, transparent),
+    radial-gradient(1.5px 1.5px at 83% 22%,  #d8e8ff, transparent),
+    radial-gradient(1.5px 1.5px at 91% 72%,  #ffe8c0, transparent);
+  opacity: 1;
+  animation: twinkleNear var(--dur-twinkle-3) ease-in-out infinite alternate;
+}
+
+@keyframes twinkleNear {
+  0%   { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 1;    transform: scale(1.015); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 007 — MILKY WAY BAND                             ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.milky-way {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-milky-way);
+  pointer-events: none;
+  background:
+    linear-gradient(118deg,
+      transparent 0%,
+      transparent 18%,
+      rgba(180, 165, 130, 0.02) 24%,
+      rgba(210, 190, 155, 0.035) 30%,
+      rgba(232, 216, 176, 0.055) 36%,
+      rgba(255, 245, 215, 0.075) 42%,
+      rgba(250, 240, 215, 0.090) 48%,
+      rgba(255, 245, 215, 0.075) 54%,
+      rgba(232, 216, 176, 0.055) 60%,
+      rgba(210, 190, 155, 0.035) 66%,
+      rgba(180, 165, 130, 0.02) 72%,
+      transparent 78%,
+      transparent 100%);
+  filter: blur(24px);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+/* Milky Way bright core */
+.milky-way::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg,
+      transparent 0%,
+      transparent 30%,
+      rgba(255, 245, 215, 0.06) 38%,
+      rgba(255, 250, 230, 0.10) 44%,
+      rgba(255, 245, 215, 0.08) 50%,
+      transparent 58%,
+      transparent 100%);
+  filter: blur(30px);
+}
+
+/* Milky Way dust lanes */
+.milky-way::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(0, 0, 0, 0.20) 44%,
+      rgba(0, 0, 0, 0.35) 47%,
+      rgba(0, 0, 0, 0.20) 50%,
+      transparent 54%,
+      transparent 100%);
+  filter: blur(8px);
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 008 — NEBULA GLOW                                ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.nebula {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-nebula);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 40% at 12% 22%,
+      rgba(107, 63, 160, 0.10) 0%,
+      rgba(107, 63, 160, 0.04) 40%,
+      transparent 70%),
+    radial-gradient(ellipse 35% 45% at 88% 78%,
+      rgba(45, 91, 158, 0.10) 0%,
+      rgba(45, 91, 158, 0.04) 40%,
+      transparent 70%),
+    radial-gradient(ellipse 25% 30% at 50% 50%,
+      rgba(157, 109, 214, 0.05) 0%,
+      transparent 60%),
+    radial-gradient(ellipse 20% 25% at 70% 15%,
+      rgba(80, 130, 200, 0.06) 0%,
+      transparent 60%),
+    radial-gradient(ellipse 22% 28% at 25% 85%,
+      rgba(180, 100, 160, 0.05) 0%,
+      transparent 60%);
+  filter: blur(40px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 009 — SCENE WRAPPER                              ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.scene {
+  position: relative;
+  width: min(1100px, 100vw);
+  height: min(900px, 100vh);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  z-index: 10;
+  animation: sceneFloat var(--dur-float) ease-in-out infinite;
+}
+
+@keyframes sceneFloat {
+  0%, 100% { transform: translateY(0)     rotateZ(0deg);    }
+  25%      { transform: translateY(-4px)  rotateZ(0.02deg); }
+  50%      { transform: translateY(-7px)  rotateZ(0deg);    }
+  75%      { transform: translateY(-3px)  rotateZ(-0.02deg);}
+}
+
+/* Ambient cosmic glow */
+.scene::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      rgba(232, 216, 176, 0.10) 0%,
+      rgba(210, 190, 155, 0.05) 20%,
+      rgba(180, 160, 125, 0.025) 40%,
+      rgba(157, 109, 214, 0.015) 55%,
+      transparent 72%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: var(--z-ambient-glow);
+  animation: ambientPulse var(--dur-glow) ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(1);    }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 010 — SATURN GROUP CONTAINER                     ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.saturn {
+  position: relative;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--planet-tilt-x))
+    rotateZ(var(--planet-tilt-z));
+  animation: breathe var(--dur-breathe) ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: rotateX(var(--planet-tilt-x)) rotateZ(var(--planet-tilt-z)) scale(1);      }
+  50%      { transform: rotateX(var(--planet-tilt-x)) rotateZ(var(--planet-tilt-z)) scale(1.006); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 011 — MOONS CONTAINER (orbit plane)              ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.moons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--ring-tilt-x))
+    rotateZ(var(--ring-tilt-z));
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  z-index: var(--z-moons);
+  pointer-events: none;
+}
+
+/* ───────── MOON — Titan ───────── */
+.moon-titan {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%,
+      #f8d898 0%,
+      #e8c080 25%,
+      #c9a060 50%,
+      #9a7840 75%,
+      #503820 100%);
+  box-shadow:
+    0 0 8px  rgba(240, 200, 140, 0.65),
+    0 0 16px rgba(240, 200, 140, 0.35),
+    inset -1.5px -1.5px 3px rgba(40, 30, 15, 0.75),
+    inset 1px 1px 2px rgba(255, 240, 200, 0.4);
+  animation: orbitTitan var(--dur-moon-titan) linear infinite;
+}
+
+@keyframes orbitTitan {
+  from { transform: rotate(0deg)   translateX(calc(var(--planet-size) * 1.32)) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(calc(var(--planet-size) * 1.32)) rotate(-360deg); }
+}
+
+/* ───────── MOON — Rhea ───────── */
+.moon-rhea {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%,
+      #fcf8f0 0%,
+      #e8e0d0 25%,
+      #c8c0b0 50%,
+      #a09888 75%,
+      #605850 100%);
+  box-shadow:
+    0 0 5px  rgba(240, 232, 215, 0.60),
+    inset -1px -1px 2px rgba(50, 45, 40, 0.75),
+    inset 0.5px 0.5px 1px rgba(255, 255, 250, 0.4);
+  animation: orbitRhea var(--dur-moon-rhea) linear infinite -20s;
+}
+
+@keyframes orbitRhea {
+  from { transform: rotate(0deg)   translateX(calc(var(--planet-size) * 1.25)) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(calc(var(--planet-size) * 1.25)) rotate(-360deg); }
+}
+
+/* ───────── MOON — Dione ───────── */
+.moon-dione {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%,
+      #f0e8d8 0%,
+      #d8d0c0 25%,
+      #b8b0a0 50%,
+      #908878 75%,
+      #504840 100%);
+  box-shadow:
+    0 0 4px  rgba(230, 220, 200, 0.55),
+    inset -0.8px -0.8px 1.5px rgba(50, 45, 40, 0.75);
+  animation: orbitDione var(--dur-moon-dione) linear infinite -32s;
+}
+
+@keyframes orbitDione {
+  from { transform: rotate(0deg)   translateX(calc(var(--planet-size) * 1.22)) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(calc(var(--planet-size) * 1.22)) rotate(-360deg); }
+}
+
+/* ───────── MOON — Tethys ───────── */
+.moon-tethys {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%,
+      #ffffff 0%,
+      #f0e8d8 25%,
+      #d0c8b8 50%,
+      #a8a090 75%,
+      #605850 100%);
+  box-shadow:
+    0 0 4px  rgba(255, 255, 250, 0.60),
+    inset -0.7px -0.7px 1.3px rgba(50, 45, 40, 0.75);
+  animation: orbitTethys var(--dur-moon-tethys) linear infinite -12s;
+}
+
+@keyframes orbitTethys {
+  from { transform: rotate(0deg)   translateX(calc(var(--planet-size) * 1.18)) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(calc(var(--planet-size) * 1.18)) rotate(-360deg); }
+}
+
+/* ───────── MOON — Iapetus ───────── */
+.moon-iapetus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%,
+      #f4e8cc 0%,
+      #d8c8a0 25%,
+      #a89470 50%,
+      #705840 75%,
+      #302418 100%);
+  box-shadow:
+    0 0 5px  rgba(220, 200, 160, 0.55),
+    inset -1px -1px 1.8px rgba(30, 25, 18, 0.85);
+  animation: orbitIapetus var(--dur-moon-iapetus) linear infinite -48s;
+}
+
+@keyframes orbitIapetus {
+  from { transform: rotate(0deg)   translateX(calc(var(--planet-size) * 1.42)) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(calc(var(--planet-size) * 1.42)) rotate(-360deg); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 012 — RING SYSTEM (Master container)             ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--ring-tilt-x))
+    rotateZ(var(--ring-tilt-z));
+  transform-style: preserve-3d;
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 013 — RINGS — BACK HALF                          ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rings-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  z-index: var(--z-ring-back);
+  transform-style: preserve-3d;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 014 — RINGS — FRONT HALF                         ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rings-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  z-index: var(--z-ring-front);
+  transform-style: preserve-3d;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 015 — RING LAYERS (shared base)                  ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 016 — D RING (innermost, faint)                  ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-d {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 38.5%,
+    var(--ring-d-faint) 39.5%,
+    var(--ring-d-mid)   41%,
+    var(--ring-d-mid)   43%,
+    var(--ring-d-faint) 45%,
+    transparent 46.5%,
+    transparent 100%);
+  opacity: 0.85;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 017 — C RING (translucent)                       ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-c {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 46%,
+    var(--ring-c-light) 47%,
+    var(--ring-c-mid)   49%,
+    var(--ring-c-light) 51%,
+    var(--ring-c-dark)  53%,
+    var(--ring-c-mid)   55%,
+    var(--ring-c-dark)  56.5%,
+    transparent 58%,
+    transparent 100%);
+}
+
+/* C Ring — inner texture stripes */
+.rl-c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0%,
+      transparent 47.2%,
+      rgba(220, 205, 170, 0.08) 47.5%,
+      transparent 47.8%,
+      transparent 48.5%,
+      rgba(220, 205, 170, 0.06) 48.8%,
+      transparent 49.1%,
+      transparent 50%,
+      rgba(200, 185, 150, 0.07) 50.3%,
+      transparent 50.6%,
+      transparent 51.5%,
+      rgba(220, 205, 170, 0.05) 51.8%,
+      transparent 52.1%,
+      transparent 53%,
+      rgba(200, 185, 150, 0.06) 53.3%,
+      transparent 53.6%,
+      transparent 54.5%,
+      rgba(220, 205, 170, 0.05) 54.8%,
+      transparent 55.1%,
+      transparent 56%,
+      rgba(200, 185, 150, 0.06) 56.3%,
+      transparent 56.6%);
+  opacity: 0.9;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 018 — B RING (brightest, thickest)               ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-b {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 57%,
+    var(--ring-b-soft)       58%,
+    var(--ring-b-mid)        59.5%,
+    var(--ring-b-bright)     61%,
+    var(--ring-b-brightest)  62.5%,
+    var(--ring-b-bright)     64%,
+    var(--ring-b-brightest)  65.5%,
+    var(--ring-b-mid)        67%,
+    var(--ring-b-soft)       68.5%,
+    var(--ring-b-dark)       70%,
+    var(--ring-b-dark)       71%,
+    transparent              72%,
+    transparent              100%);
+}
+
+/* B Ring — radial texture bands */
+.rl-b::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0%,
+      transparent 58.5%,
+      rgba(255, 250, 235, 0.10) 58.8%,
+      transparent 59.2%,
+      transparent 59.8%,
+      rgba(240, 228, 200, 0.08) 60.1%,
+      transparent 60.5%,
+      transparent 61%,
+      rgba(255, 250, 235, 0.12) 61.3%,
+      transparent 61.7%,
+      transparent 62.3%,
+      rgba(240, 228, 200, 0.10) 62.6%,
+      transparent 63%,
+      transparent 63.6%,
+      rgba(255, 250, 235, 0.08) 63.9%,
+      transparent 64.3%,
+      transparent 64.9%,
+      rgba(240, 228, 200, 0.10) 65.2%,
+      transparent 65.6%,
+      transparent 66.2%,
+      rgba(255, 250, 235, 0.08) 66.5%,
+      transparent 66.9%,
+      transparent 67.5%,
+      rgba(240, 228, 200, 0.06) 67.8%,
+      transparent 68.2%,
+      transparent 69%,
+      rgba(255, 250, 235, 0.05) 69.3%,
+      transparent 69.7%,
+      transparent 70.5%,
+      rgba(200, 185, 150, 0.08) 70.8%,
+      transparent 71.2%);
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+
+/* B Ring — bright spot highlights */
+.rl-b::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 25% 30%,
+      rgba(255, 250, 235, 0.15) 0%,
+      transparent 8%),
+    radial-gradient(circle at 70% 35%,
+      rgba(255, 250, 235, 0.12) 0%,
+      transparent 10%),
+    radial-gradient(circle at 45% 75%,
+      rgba(255, 250, 235, 0.10) 0%,
+      transparent 8%);
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 019 — CASSINI DIVISION                           ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-cassini {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 71.5%,
+    var(--ring-cassini-soft) 72%,
+    var(--ring-cassini)      72.8%,
+    var(--ring-cassini)      73.5%,
+    var(--ring-cassini-soft) 74.2%,
+    transparent              75%,
+    transparent              100%);
+}
+
+/* Cassini penumbra blending */
+.rl-cassini::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 71%,
+    rgba(30, 24, 15, 0.30) 71.5%,
+    rgba(30, 24, 15, 0.50) 72.5%,
+    rgba(30, 24, 15, 0.50) 73.5%,
+    rgba(30, 24, 15, 0.30) 74.5%,
+    transparent 75.5%,
+    transparent 100%);
+  filter: blur(0.5px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 020 — A RING (outer bright band)                 ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-a {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 74.5%,
+    var(--ring-a-soft)   75%,
+    var(--ring-a-mid)    76.5%,
+    var(--ring-a-bright) 78%,
+    var(--ring-a-mid)    79.5%,
+    var(--ring-a-bright) 81%,
+    var(--ring-a-mid)    82.5%,
+    var(--ring-a-soft)   84%,
+    var(--ring-a-dark)   86%,
+    var(--ring-a-dark)   87%,
+    transparent          88%,
+    transparent          100%);
+}
+
+/* A Ring — texture stripes */
+.rl-a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0%,
+      transparent 75.5%,
+      rgba(255, 245, 215, 0.08) 75.8%,
+      transparent 76.2%,
+      transparent 77%,
+      rgba(240, 228, 200, 0.06) 77.3%,
+      transparent 77.7%,
+      transparent 78.5%,
+      rgba(255, 245, 215, 0.10) 78.8%,
+      transparent 79.2%,
+      transparent 80%,
+      rgba(240, 228, 200, 0.08) 80.3%,
+      transparent 80.7%,
+      transparent 81.5%,
+      rgba(255, 245, 215, 0.06) 81.8%,
+      transparent 82.2%,
+      transparent 83%,
+      rgba(240, 228, 200, 0.05) 83.3%,
+      transparent 83.7%,
+      transparent 84.5%,
+      rgba(255, 245, 215, 0.04) 84.8%,
+      transparent 85.2%,
+      transparent 86%,
+      rgba(200, 185, 150, 0.05) 86.3%,
+      transparent 86.7%);
+  opacity: 0.95;
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 021 — ENCKE GAP (thin gap in A Ring)             ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-encke {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 85.4%,
+    var(--ring-encke)     85.7%,
+    var(--ring-encke)     86.2%,
+    rgba(30, 25, 15, 0.50) 86.5%,
+    transparent           86.8%,
+    transparent           100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 022 — F RING (thin outer)                        ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-f {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 89.5%,
+    var(--ring-f-thin) 90%,
+    var(--ring-f-glow) 90.5%,
+    var(--ring-f-thin) 91%,
+    transparent 91.5%,
+    transparent 100%);
+}
+
+/* F Ring — bright core */
+.rl-f::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 90.2%,
+    rgba(255, 250, 235, 0.40) 90.4%,
+    rgba(255, 250, 235, 0.40) 90.6%,
+    transparent 90.8%,
+    transparent 100%);
+  filter: blur(0.3px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 023 — G RING (very faint, outer)                 ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-g {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 94%,
+    var(--ring-g-faint) 95%,
+    var(--ring-g-faint) 96%,
+    var(--ring-g-faint) 97%,
+    transparent 98%,
+    transparent 100%);
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 024 — E RING HALO (diffuse outermost)            ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-e {
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 88%,
+    var(--ring-e-halo) 92%,
+    var(--ring-e-halo) 96%,
+    transparent 100%);
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 025 — RING TEXTURE (conic banding detail)        ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-texture {
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(0, 0, 0, 0.00) 0deg 0.6deg,
+      rgba(0, 0, 0, 0.03) 0.6deg 0.9deg,
+      rgba(0, 0, 0, 0.00) 0.9deg 1.5deg
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 245, 215, 0.00) 0deg 1.2deg,
+      rgba(255, 245, 215, 0.025) 1.2deg 1.6deg,
+      rgba(255, 245, 215, 0.00) 1.6deg 2.4deg
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(0, 0, 0, 0.00) 0deg 3deg,
+      rgba(0, 0, 0, 0.02) 3deg 3.4deg,
+      rgba(0, 0, 0, 0.00) 3.4deg 5deg
+    );
+  -webkit-mask: radial-gradient(circle,
+    transparent 38%,
+    #000 42%,
+    #000 92%,
+    transparent 94%);
+          mask: radial-gradient(circle,
+    transparent 38%,
+    #000 42%,
+    #000 92%,
+    transparent 94%);
+  opacity: 0.8;
+  mix-blend-mode: overlay;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 026 — RING SHADING (light from left)             ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.rl-shading {
+  background: linear-gradient(90deg,
+    rgba(0, 0, 0, 0.00)  0%,
+    rgba(0, 0, 0, 0.00)  25%,
+    rgba(0, 0, 0, 0.05)  35%,
+    rgba(0, 0, 0, 0.12)  45%,
+    rgba(0, 0, 0, 0.22)  55%,
+    rgba(0, 0, 0, 0.35)  65%,
+    rgba(0, 0, 0, 0.50)  75%,
+    rgba(0, 0, 0, 0.65)  85%,
+    rgba(0, 0, 0, 0.75)  95%,
+    rgba(0, 0, 0, 0.80) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Ring light highlight on left edge */
+.rl-shading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(90deg,
+    rgba(255, 250, 235, 0.08)  0%,
+    rgba(255, 250, 235, 0.04) 10%,
+    transparent               25%,
+    transparent              100%);
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 027 — PLANET SHADOW ON RINGS                     ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.planet-shadow-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--ring-tilt-x))
+    rotateZ(var(--ring-tilt-z));
+  border-radius: 50%;
+  z-index: var(--z-planet-shadow);
+  pointer-events: none;
+}
+
+/* Main umbra shadow */
+.planet-shadow-rings::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 46%,
+    var(--shadow-umbra) 48.5%,
+    rgba(5, 4, 2, 0.80)  52%,
+    rgba(5, 4, 2, 0.65)  58%,
+    rgba(5, 4, 2, 0.50)  64%,
+    rgba(5, 4, 2, 0.30)  70%,
+    rgba(5, 4, 2, 0.15)  76%,
+    rgba(5, 4, 2, 0.05)  82%,
+    transparent 86%,
+    transparent 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  filter: blur(1.2px);
+  opacity: 0.95;
+}
+
+/* Soft penumbra */
+.planet-shadow-rings::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 46%,
+    var(--shadow-penumbra) 50%,
+    var(--shadow-penumbra) 60%,
+    rgba(10, 8, 5, 0.35)   70%,
+    rgba(10, 8, 5, 0.20)   80%,
+    transparent 90%,
+    transparent 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  filter: blur(3px);
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 028 — SATURN PLANET (GLOBE)                      ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.planet {
+  position: relative;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: var(--z-planet);
+  transform-style: preserve-3d;
+
+  /* ═══════ MAIN GRADIENT STACK ═══════ */
+  background:
+    /* ① Right limb shadow — deep shadow on shadow side */
+    radial-gradient(circle at 82% 48%,
+      transparent 32%,
+      rgba(90, 75, 50, 0.25)   50%,
+      rgba(60, 48, 30, 0.45)   65%,
+      rgba(40, 32, 20, 0.70)   78%,
+      rgba(25, 18, 10, 0.88)   90%,
+      rgba(10, 7, 4, 0.97)    100%),
+
+    /* ② Left limb highlight — bright sunlit side */
+    radial-gradient(circle at 18% 42%,
+      rgba(255, 252, 235, 0.95)  0%,
+      rgba(252, 245, 220, 0.75)  8%,
+      rgba(245, 235, 205, 0.50) 16%,
+      rgba(235, 220, 185, 0.30) 24%,
+      transparent               38%),
+
+    /* ③ Top-left highlight — upper atmosphere */
+    radial-gradient(circle at 28% 18%,
+      rgba(255, 250, 235, 0.55) 0%,
+      rgba(250, 240, 215, 0.30) 10%,
+      transparent             22%),
+
+    /* ④ Bottom-left low-light reflection */
+    radial-gradient(circle at 25% 88%,
+      rgba(200, 185, 150, 0.25) 0%,
+      transparent             18%),
+
+    /* ⑤ Equatorial bright band */
+    radial-gradient(ellipse 120% 18% at 50% 48%,
+      rgba(240, 228, 200, 0.18)  0%,
+      rgba(230, 215, 180, 0.12) 50%,
+      transparent              100%),
+
+    /* ⑥ Overall soft volume glow */
+    radial-gradient(circle at 50% 50%,
+      transparent 55%,
+      rgba(50, 40, 25, 0.10) 80%,
+      rgba(25, 18, 10, 0.30) 100%),
+
+    /* ⑦ ATMOSPHERIC BANDS — 24 stops */
+    linear-gradient(180deg,
+      var(--atm-pole-n)      0.0%,
+      var(--atm-pole-n-soft) 2.5%,
+      var(--atm-high-band)   5.0%,
+      var(--atm-band-1)      7.5%,
+      var(--atm-band-2)     10.0%,
+      var(--atm-band-3)     12.5%,
+      var(--atm-band-4)     15.0%,
+      var(--atm-band-5)     17.5%,
+      var(--atm-band-6)     20.0%,
+      var(--atm-band-7)     22.5%,
+      var(--atm-band-8)     25.0%,
+      var(--atm-band-9)     27.5%,
+      var(--atm-eq-1)       30.0%,
+      var(--atm-eq-2)       33.0%,
+      var(--atm-eq-3)       36.0%,
+      var(--atm-eq-4)       39.0%,
+      var(--atm-eq-3)       42.0%,
+      var(--atm-eq-2)       45.0%,
+      var(--atm-eq-1)       48.0%,
+      var(--atm-band-9)     51.0%,
+      var(--atm-band-8)     54.0%,
+      var(--atm-band-7)     57.0%,
+      var(--atm-band-6)     60.0%,
+      var(--atm-band-5)     63.0%,
+      var(--atm-band-4)     66.0%,
+      var(--atm-band-3)     69.0%,
+      var(--atm-band-2)     72.0%,
+      var(--atm-low-band-1) 75.0%,
+      var(--atm-low-band-2) 78.0%,
+      var(--atm-low-band-3) 81.0%,
+      var(--atm-low-band-4) 84.0%,
+      var(--atm-pole-s)     87.0%,
+      var(--atm-pole-s-soft) 90.0%,
+      var(--atm-shadow-edge) 93.0%,
+      var(--atm-deep-shadow) 96.0%,
+      var(--atm-deep-shadow) 100.0%);
+
+  /* ═══════ BOX SHADOWS ═══════ */
+  box-shadow:
+    /* Outer atmospheric glow */
+    0 0 50px  rgba(232, 216, 176, 0.22),
+    0 0 100px rgba(232, 216, 176, 0.14),
+    0 0 180px rgba(232, 216, 176, 0.07),
+    0 0 260px rgba(232, 216, 176, 0.04),
+    /* Inner volume shading */
+    inset -18px -10px 70px rgba(40, 30, 18, 0.78),
+    inset -30px   0   90px rgba(60, 48, 30, 0.40),
+    inset  20px  12px 60px rgba(255, 248, 230, 0.32),
+    inset  30px  20px 50px rgba(255, 252, 235, 0.18);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 029 — PLANET ::BEFORE (Fine banding overlay)     ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.planet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* Fine horizontal stripes — 40+ lines */
+    repeating-linear-gradient(180deg,
+      transparent 0%,
+      transparent 1.2%,
+      rgba(90, 75, 50, 0.05)   1.4%,
+      rgba(90, 75, 50, 0.05)   1.6%,
+      transparent              1.8%,
+      transparent              2.6%,
+      rgba(255, 245, 215, 0.035) 2.8%,
+      rgba(255, 245, 215, 0.035) 3.0%,
+      transparent              3.2%,
+      transparent              4.0%,
+      rgba(90, 75, 50, 0.04)   4.2%,
+      rgba(90, 75, 50, 0.04)   4.4%,
+      transparent              4.6%,
+      transparent              5.4%,
+      rgba(255, 245, 215, 0.03) 5.6%,
+      rgba(255, 245, 215, 0.03) 5.8%,
+      transparent              6.0%,
+      transparent              6.8%,
+      rgba(90, 75, 50, 0.05)   7.0%,
+      rgba(90, 75, 50, 0.05)   7.2%,
+      transparent              7.4%,
+      transparent              8.2%,
+      rgba(255, 245, 215, 0.035) 8.4%,
+      rgba(255, 245, 215, 0.035) 8.6%,
+      transparent              8.8%,
+      transparent              9.6%,
+      rgba(90, 75, 50, 0.04)   9.8%,
+      rgba(90, 75, 50, 0.04)  10.0%,
+      transparent             10.2%,
+      transparent             11.0%,
+      rgba(255, 245, 215, 0.03) 11.2%,
+      rgba(255, 245, 215, 0.03) 11.4%,
+      transparent             11.6%,
+      transparent             12.4%,
+      rgba(90, 75, 50, 0.05)  12.6%,
+      rgba(90, 75, 50, 0.05)  12.8%,
+      transparent             13.0%,
+      transparent             13.8%,
+      rgba(255, 245, 215, 0.035) 14.0%,
+      rgba(255, 245, 215, 0.035) 14.2%,
+      transparent             14.4%,
+      transparent             15.2%,
+      rgba(90, 75, 50, 0.04)  15.4%,
+      rgba(90, 75, 50, 0.04)  15.6%,
+      transparent             15.8%,
+      transparent             16.6%,
+      rgba(255, 245, 215, 0.03) 16.8%,
+      rgba(255, 245, 215, 0.03) 17.0%,
+      transparent             17.2%,
+      transparent             18.0%,
+      rgba(90, 75, 50, 0.05)  18.2%,
+      rgba(90, 75, 50, 0.05)  18.4%,
+      transparent             18.6%,
+      transparent             19.4%,
+      rgba(255, 245, 215, 0.035) 19.6%,
+      rgba(255, 245, 215, 0.035) 19.8%,
+      transparent             20.0%,
+      transparent             20.8%,
+      rgba(90, 75, 50, 0.04)  21.0%,
+      rgba(90, 75, 50, 0.04)  21.2%,
+      transparent             21.4%,
+      transparent             22.2%,
+      rgba(255, 245, 215, 0.03) 22.4%,
+      rgba(255, 245, 215, 0.03) 22.6%,
+      transparent             22.8%,
+      transparent             23.6%,
+      rgba(90, 75, 50, 0.05)  23.8%,
+      rgba(90, 75, 50, 0.05)  24.0%,
+      transparent             24.2%,
+      transparent             25.0%,
+      rgba(255, 245, 215, 0.035) 25.2%,
+      rgba(255, 245, 215, 0.035) 25.4%,
+      transparent             25.6%,
+      transparent             26.4%,
+      rgba(90, 75, 50, 0.04)  26.6%,
+      rgba(90, 75, 50, 0.04)  26.8%,
+      transparent             27.0%,
+      transparent             27.8%,
+      rgba(255, 245, 215, 0.03) 28.0%,
+      rgba(255, 245, 215, 0.03) 28.2%,
+      transparent             28.4%,
+      transparent             29.2%,
+      rgba(90, 75, 50, 0.05)  29.4%,
+      rgba(90, 75, 50, 0.05)  29.6%,
+      transparent             29.8%,
+      transparent             30.6%,
+      rgba(255, 245, 215, 0.035) 30.8%,
+      rgba(255, 245, 215, 0.035) 31.0%,
+      transparent             31.2%,
+      transparent             32.0%,
+      rgba(90, 75, 50, 0.04)  32.2%,
+      rgba(90, 75, 50, 0.04)  32.4%,
+      transparent             32.6%,
+      transparent             33.4%,
+      rgba(255, 245, 215, 0.03) 33.6%,
+      rgba(255, 245, 215, 0.03) 33.8%,
+      transparent             34.0%,
+      transparent             34.8%,
+      rgba(90, 75, 50, 0.05)  35.0%,
+      rgba(90, 75, 50, 0.05)  35.2%,
+      transparent             35.4%,
+      transparent             36.2%,
+      rgba(255, 245, 215, 0.035) 36.4%,
+      rgba(255, 245, 215, 0.035) 36.6%,
+      transparent             36.8%,
+      transparent             37.6%,
+      rgba(90, 75, 50, 0.04)  37.8%,
+      rgba(90, 75, 50, 0.04)  38.0%,
+      transparent             38.2%,
+      transparent             39.0%,
+      rgba(255, 245, 215, 0.03) 39.2%,
+      rgba(255, 245, 215, 0.03) 39.4%,
+      transparent             39.6%,
+      transparent             40.4%,
+      rgba(90, 75, 50, 0.05)  40.6%,
+      rgba(90, 75, 50, 0.05)  40.8%,
+      transparent             41.0%,
+      transparent             41.8%,
+      rgba(255, 245, 215, 0.035) 42.0%,
+      rgba(255, 245, 215, 0.035) 42.2%,
+      transparent             42.4%,
+      transparent             43.2%,
+      rgba(90, 75, 50, 0.04)  43.4%,
+      rgba(90, 75, 50, 0.04)  43.6%,
+      transparent             43.8%,
+      transparent             44.6%,
+      rgba(255, 245, 215, 0.03) 44.8%,
+      rgba(255, 245, 215, 0.03) 45.0%,
+      transparent             45.2%,
+      transparent             46.0%,
+      rgba(90, 75, 50, 0.05)  46.2%,
+      rgba(90, 75, 50, 0.05)  46.4%,
+      transparent             46.6%,
+      transparent             47.4%,
+      rgba(255, 245, 215, 0.035) 47.6%,
+      rgba(255, 245, 215, 0.035) 47.8%,
+      transparent             48.0%,
+      transparent             48.8%,
+      rgba(90, 75, 50, 0.04)  49.0%,
+      rgba(90, 75, 50, 0.04)  49.2%,
+      transparent             49.4%,
+      transparent             50.2%,
+      rgba(255, 245, 215, 0.03) 50.4%,
+      rgba(255, 245, 215, 0.03) 50.6%,
+      transparent             50.8%,
+      transparent             51.6%,
+      rgba(90, 75, 50, 0.05)  51.8%,
+      rgba(90, 75, 50, 0.05)  52.0%,
+      transparent             52.2%,
+      transparent             53.0%,
+      rgba(255, 245, 215, 0.035) 53.2%,
+      rgba(255, 245, 215, 0.035) 53.4%,
+      transparent             53.6%,
+      transparent             54.4%,
+      rgba(90, 75, 50, 0.04)  54.6%,
+      rgba(90, 75, 50, 0.04)  54.8%,
+      transparent             55.0%,
+      transparent             55.8%,
+      rgba(255, 245, 215, 0.03) 56.0%,
+      rgba(255, 245, 215, 0.03) 56.2%,
+      transparent             56.4%,
+      transparent             57.2%,
+      rgba(90, 75, 50, 0.05)  57.4%,
+      rgba(90, 75, 50, 0.05)  57.6%,
+      transparent             57.8%,
+      transparent             58.6%,
+      rgba(255, 245, 215, 0.035) 58.8%,
+      rgba(255, 245, 215, 0.035) 59.0%,
+      transparent             59.2%,
+      transparent             60.0%,
+      rgba(90, 75, 50, 0.04)  60.2%,
+      rgba(90, 75, 50, 0.04)  60.4%,
+      transparent             60.6%,
+      transparent             61.4%,
+      rgba(255, 245, 215, 0.03) 61.6%,
+      rgba(255, 245, 215, 0.03) 61.8%,
+      transparent             62.0%,
+      transparent             62.8%,
+      rgba(90, 75, 50, 0.05)  63.0%,
+      rgba(90, 75, 50, 0.05)  63.2%,
+      transparent             63.4%,
+      transparent             64.2%,
+      rgba(255, 245, 215, 0.035) 64.4%,
+      rgba(255, 245, 215, 0.035) 64.6%,
+      transparent             64.8%,
+      transparent             65.6%,
+      rgba(90, 75, 50, 0.04)  65.8%,
+      rgba(90, 75, 50, 0.04)  66.0%,
+      transparent             66.2%,
+      transparent             67.0%,
+      rgba(255, 245, 215, 0.03) 67.2%,
+      rgba(255, 245, 215, 0.03) 67.4%,
+      transparent             67.6%,
+      transparent             68.4%,
+      rgba(90, 75, 50, 0.05)  68.6%,
+      rgba(90, 75, 50, 0.05)  68.8%,
+      transparent             69.0%,
+      transparent             69.8%,
+      rgba(255, 245, 215, 0.035) 70.0%,
+      rgba(255, 245, 215, 0.035) 70.2%,
+      transparent             70.4%,
+      transparent             71.2%,
+      rgba(90, 75, 50, 0.04)  71.4%,
+      rgba(90, 75, 50, 0.04)  71.6%,
+      transparent             71.8%,
+      transparent             72.6%,
+      rgba(255, 245, 215, 0.03) 72.8%,
+      rgba(255, 245, 215, 0.03) 73.0%,
+      transparent             73.2%,
+      transparent             74.0%,
+      rgba(90, 75, 50, 0.05)  74.2%,
+      rgba(90, 75, 50, 0.05)  74.4%,
+      transparent             74.6%,
+      transparent             75.4%,
+      rgba(255, 245, 215, 0.035) 75.6%,
+      rgba(255, 245, 215, 0.035) 75.8%,
+      transparent             76.0%,
+      transparent             76.8%,
+      rgba(90, 75, 50, 0.04)  77.0%,
+      rgba(90, 75, 50, 0.04)  77.2%,
+      transparent             77.4%,
+      transparent             78.2%,
+      rgba(255, 245, 215, 0.03) 78.4%,
+      rgba(255, 245, 215, 0.03) 78.6%,
+      transparent             78.8%,
+      transparent             79.6%,
+      rgba(90, 75, 50, 0.05)  79.8%,
+      rgba(90, 75, 50, 0.05)  80.0%,
+      transparent             80.2%,
+      transparent             81.0%,
+      rgba(255, 245, 215, 0.035) 81.2%,
+      rgba(255, 245, 215, 0.035) 81.4%,
+      transparent             81.6%,
+      transparent             82.4%,
+      rgba(90, 75, 50, 0.04)  82.6%,
+      rgba(90, 75, 50, 0.04)  82.8%,
+      transparent             83.0%,
+      transparent             83.8%,
+      rgba(255, 245, 215, 0.03) 84.0%,
+      rgba(255, 245, 215, 0.03) 84.2%,
+      transparent             84.4%,
+      transparent             85.2%,
+      rgba(90, 75, 50, 0.05)  85.4%,
+      rgba(90, 75, 50, 0.05)  85.6%,
+      transparent             85.8%,
+      transparent             86.6%,
+      rgba(255, 245, 215, 0.035) 86.8%,
+      rgba(255, 245, 215, 0.035) 87.0%,
+      transparent             87.2%,
+      transparent             88.0%,
+      rgba(90, 75, 50, 0.04)  88.2%,
+      rgba(90, 75, 50, 0.04)  88.4%,
+      transparent             88.6%,
+      transparent             89.4%,
+      rgba(255, 245, 215, 0.03) 89.6%,
+      rgba(255, 245, 215, 0.03) 89.8%,
+      transparent             90.0%,
+      transparent             90.8%,
+      rgba(90, 75, 50, 0.05)  91.0%,
+      rgba(90, 75, 50, 0.05)  91.2%,
+      transparent             91.4%,
+      transparent             92.2%,
+      rgba(255, 245, 215, 0.035) 92.4%,
+      rgba(255, 245, 215, 0.035) 92.6%,
+      transparent             92.8%,
+      transparent             93.6%,
+      rgba(90, 75, 50, 0.04)  93.8%,
+      rgba(90, 75, 50, 0.04)  94.0%,
+      transparent             94.2%,
+      transparent             95.0%,
+      rgba(255, 245, 215, 0.03) 95.2%,
+      rgba(255, 245, 215, 0.03) 95.4%,
+      transparent             95.6%,
+      transparent             96.4%,
+      rgba(90, 75, 50, 0.05)  96.6%,
+      rgba(90, 75, 50, 0.05)  96.8%,
+      transparent             97.0%,
+      transparent             97.8%,
+      rgba(255, 245, 215, 0.035) 98.0%,
+      rgba(255, 245, 215, 0.035) 98.2%,
+      transparent             98.4%,
+      transparent             99.2%,
+      rgba(90, 75, 50, 0.04)  99.4%,
+      rgba(90, 75, 50, 0.04)  99.6%,
+      transparent             99.8%);
+  opacity: 0.85;
+  mix-blend-mode: overlay;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 030 — PLANET ::AFTER (Storms + Polar features)   ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.planet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* North polar darkening */
+    radial-gradient(ellipse at 50% 4%,
+      rgba(60, 48, 30, 0.50)  0%,
+      rgba(80, 65, 40, 0.25)  6%,
+      rgba(90, 75, 50, 0.10) 10%,
+      transparent            16%),
+
+    /* North polar hexagon hint */
+    radial-gradient(ellipse at 50% 10%,
+      transparent 0%,
+      transparent 3.5%,
+      rgba(120, 100, 65, 0.08) 4.0%,
+      rgba(120, 100, 65, 0.08) 4.5%,
+      transparent 5.0%,
+      transparent 100%),
+
+    /* South polar region */
+    radial-gradient(ellipse at 50% 96%,
+      rgba(50, 38, 22, 0.50)  0%,
+      rgba(70, 55, 35, 0.25)  8%,
+      rgba(80, 65, 40, 0.10) 14%,
+      transparent            20%),
+
+    /* Storm oval 1 — bright (equator) */
+    radial-gradient(ellipse 7% 3% at 42% 47%,
+      rgba(255, 248, 230, 0.18)  0%,
+      rgba(255, 245, 215, 0.08) 40%,
+      transparent              100%),
+
+    /* Storm oval 2 — dark (equator) */
+    radial-gradient(ellipse 5% 2.5% at 56% 54%,
+      rgba(90, 75, 50, 0.18)  0%,
+      transparent           100%),
+
+    /* Storm oval 3 — bright (lower) */
+    radial-gradient(ellipse 4% 2% at 38% 62%,
+      rgba(255, 248, 230, 0.15)  0%,
+      transparent              100%),
+
+    /* Storm oval 4 — dark (upper) */
+    radial-gradient(ellipse 7% 3% at 60% 42%,
+      rgba(70, 55, 35, 0.15)  0%,
+      transparent           100%),
+
+    /* Storm oval 5 — faint white */
+    radial-gradient(ellipse 3% 1.5% at 45% 30%,
+      rgba(255, 250, 235, 0.10)  0%,
+      transparent              100%),
+
+    /* Storm oval 6 — faint dark */
+    radial-gradient(ellipse 4% 2% at 52% 68%,
+      rgba(80, 65, 40, 0.12)  0%,
+      transparent           100%),
+
+    /* Subtle turbulence streaks */
+    radial-gradient(ellipse 15% 1.5% at 50% 35%,
+      rgba(255, 245, 215, 0.06)  0%,
+      transparent              100%),
+    radial-gradient(ellipse 12% 1.2% at 45% 52%,
+      rgba(90, 75, 50, 0.08)  0%,
+      transparent           100%),
+    radial-gradient(ellipse 10% 1% at 55% 72%,
+      rgba(255, 245, 215, 0.05)  0%,
+      transparent              100%);
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 031 — PLANET TERMINATOR                          ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.terminator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--planet-size) * 1.02);
+  height: calc(var(--planet-size) * 1.02);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 48%,
+    transparent              50%,
+    rgba(15, 10, 5, 0.15)   68%,
+    rgba(10, 8, 5, 0.40)    82%,
+    rgba(8, 6, 3, 0.70)     92%,
+    rgba(5, 4, 2, 0.90)    100%);
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 032 — RING SHADOW ON PLANET                      ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.ring-shadow-planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--planet-size) * 1.02);
+  height: calc(var(--planet-size) * 1.02);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: var(--z-ring-shadow);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Main ring shadow band */
+.ring-shadow-planet::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--ring-tilt-x))
+    rotateZ(var(--ring-tilt-z));
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 47%,
+    rgba(10, 8, 5, 0.00) 48%,
+    rgba(10, 8, 5, 0.08) 50%,
+    rgba(10, 8, 5, 0.25) 53%,
+    rgba(10, 8, 5, 0.55) 58%,
+    rgba(10, 8, 5, 0.68) 62%,
+    rgba(10, 8, 5, 0.55) 66%,
+    rgba(10, 8, 5, 0.35) 70%,
+    rgba(10, 8, 5, 0.15) 73%,
+    rgba(10, 8, 5, 0.05) 75%,
+    rgba(10, 8, 5, 0.00) 76%,
+    transparent 100%);
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  filter: blur(1.8px);
+  opacity: 0.88;
+}
+
+/* Cassini gap shadow line */
+.ring-shadow-planet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-system-size);
+  height: var(--ring-system-size);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--ring-tilt-x))
+    rotateZ(var(--ring-tilt-z));
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    transparent 71%,
+    rgba(5, 4, 2, 0.30) 71.5%,
+    rgba(5, 4, 2, 0.45) 72.5%,
+    rgba(5, 4, 2, 0.45) 73.5%,
+    rgba(5, 4, 2, 0.30) 74.5%,
+    transparent 75.5%,
+    transparent 100%);
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  filter: blur(0.8px);
+  opacity: 0.75;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 033 — LENS FLARE (cinematic)                     ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.flare {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--planet-size) * 3.5);
+  height: calc(var(--planet-size) * 3.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: var(--z-lens-flare);
+  border-radius: 50%;
+}
+
+/* Primary sun-side flare */
+.flare::before {
+  content: '';
+  position: absolute;
+  top: 32%;
+  left: 14%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 248, 230, 0.28)  0%,
+    rgba(245, 235, 205, 0.16) 15%,
+    rgba(232, 216, 176, 0.08) 35%,
+    transparent               65%);
+  filter: blur(22px);
+  animation: flarePulse var(--dur-flare) ease-in-out infinite;
+}
+
+/* Secondary outer flare */
+.flare::after {
+  content: '';
+  position: absolute;
+  top: 62%;
+  left: 68%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(210, 190, 155, 0.16)  0%,
+    rgba(180, 165, 130, 0.06) 40%,
+    transparent               75%);
+  filter: blur(18px);
+  animation: flarePulse 7s ease-in-out infinite reverse;
+}
+
+@keyframes flarePulse {
+  0%, 100% { opacity: 0.60; transform: scale(1);    }
+  50%      { opacity: 1.00; transform: scale(1.18); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 034 — CAPTION                                    ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+.caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: var(--z-caption);
+  color: rgba(232, 216, 176, 0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-weight: 300;
+  animation: captionFade 2.5s ease-out 1s both;
+  text-shadow: 0 0 12px rgba(232, 216, 176, 0.40);
+  pointer-events: none;
+}
+
+.caption .title {
+  display: block;
+  font-size: 1.6rem;
+  letter-spacing: 0.65em;
+  color: #f4ecd6;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+  text-shadow:
+    0 0 20px rgba(244, 236, 214, 0.60),
+    0 0 40px rgba(244, 236, 214, 0.35),
+    0 0 80px rgba(244, 236, 214, 0.15);
+}
+
+.caption .sub {
+  display: block;
+  font-size: 0.70rem;
+  color: rgba(200, 184, 150, 0.60);
+  letter-spacing: 0.55em;
+}
+
+.caption .info {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.65rem;
+  color: rgba(180, 165, 130, 0.50);
+  letter-spacing: 0.30em;
+}
+
+@keyframes captionFade {
+  from { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0);    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 035 — RESPONSIVE                                 ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  :root {
+    --planet-size: min(320px, 44vw);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --planet-size: min(280px, 46vw);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --planet-size: min(230px, 50vw);
+  }
+  .caption { bottom: 1.5rem; }
+  .caption .title { font-size: 1.2rem; letter-spacing: 0.45em; }
+  .caption .sub   { font-size: 0.60rem; letter-spacing: 0.40em; }
+  .caption .info  { font-size: 0.55rem; }
+  .moon-titan   { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+  .moon-rhea    { width:  7px; height:  7px; margin: -3.5px 0 0 -3.5px; }
+  .moon-dione   { width:  6px; height:  6px; margin: -3px   0 0 -3px;   }
+  .moon-tethys  { width:  5px; height:  5px; margin: -2.5px 0 0 -2.5px; }
+  .moon-iapetus { width:  6px; height:  6px; margin: -3px   0 0 -3px;   }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --planet-size: min(170px, 52vw);
+  }
+  .caption { bottom: 1rem; }
+  .caption .title { font-size: 1.0rem; letter-spacing: 0.35em; }
+  .caption .sub   { font-size: 0.52rem; letter-spacing: 0.30em; }
+  .caption .info  { display: none; }
+  .moon-titan   { width:  9px; height:  9px; margin: -4.5px 0 0 -4.5px; }
+  .moon-rhea    { width:  6px; height:  6px; margin: -3px   0 0 -3px;   }
+  .moon-dione   { width:  5px; height:  5px; margin: -2.5px 0 0 -2.5px; }
+  .moon-tethys  { width:  4px; height:  4px; margin: -2px   0 0 -2px;   }
+  .moon-iapetus { width:  5px; height:  5px; margin: -2.5px 0 0 -2.5px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 036 — ACCESSIBILITY                              ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 037 — SCROLLBAR                                  ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--atm-band-6), var(--atm-low-band-4));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--atm-band-2), var(--atm-low-band-2));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 038 — SELECTION                                  ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(232, 216, 176, 0.35);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 039 — UTILITY ANIMATIONS                         ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(232, 216, 176, 0.30)); }
+  50%      { filter: drop-shadow(0 0 40px rgba(232, 216, 176, 0.55)); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+@keyframes blurIn {
+  from { opacity: 0; filter: blur(10px); }
+  to   { opacity: 1; filter: blur(0);    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ╔═══════════════════════════════════════════════════════════╗
+   ║  SECTION 040 — END                                        ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ═══════════════════════════════════════════════════════════════ */
+</style>
+</head>
+<body>
+
+  <!-- ═══════════ STARFIELD ═══════════ -->
+  <div class="starfield-far"></div>
+  <div class="starfield-mid"></div>
+  <div class="starfield-near"></div>
+  <div class="milky-way"></div>
+  <div class="nebula"></div>
+
+  <!-- ═══════════ MAIN SCENE ═══════════ -->
+  <div class="scene">
+    <div class="saturn">
+
+      <!-- Moons (orbit plane) -->
+      <div class="moons">
+        <div class="moon-titan"></div>
+        <div class="moon-rhea"></div>
+        <div class="moon-dione"></div>
+        <div class="moon-tethys"></div>
+        <div class="moon-iapetus"></div>
+      </div>
+
+      <!-- Rings — BACK half -->
+      <div class="rings">
+        <div class="rings-back">
+          <div class="rl rl-e"></div>
+          <div class="rl rl-g"></div>
+          <div class="rl rl-f"></div>
+          <div class="rl rl-a"></div>
+          <div class="rl rl-encke"></div>
+          <div class="rl rl-cassini"></div>
+          <div class="rl rl-b"></div>
+          <div class="rl rl-c"></div>
+          <div class="rl rl-d"></div>
+          <div class="rl rl-texture"></div>
+          <div class="rl rl-shading"></div>
+        </div>
+      </div>
+
+      <!-- Planet shadow on rings -->
+      <div class="planet-shadow-rings"></div>
+
+      <!-- Saturn globe -->
+      <div class="planet">
+        <div class="terminator"></div>
+      </div>
+
+      <!-- Rings — FRONT half -->
+      <div class="rings">
+        <div class="rings-front">
+          <div class="rl rl-e"></div>
+          <div class="rl rl-g"></div>
+          <div class="rl rl-f"></div>
+          <div class="rl rl-a"></div>
+          <div class="rl rl-encke"></div>
+          <div class="rl rl-cassini"></div>
+          <div class="rl rl-b"></div>
+          <div class="rl rl-c"></div>
+          <div class="rl rl-d"></div>
+          <div class="rl rl-texture"></div>
+          <div class="rl rl-shading"></div>
+        </div>
+      </div>
+
+      <!-- Ring shadow on planet -->
+      <div class="ring-shadow-planet"></div>
+
+    </div>
+
+    <!-- Lens flare -->
+    <div class="flare"></div>
+
+    <!-- Caption -->
+    <div class="caption">
+      <span class="title">SATURN</span>
+      <span class="sub">✦ Ringed Giant ✦</span>
+      <span class="info">Cassini-Huygens · 1.4 billion km from Earth</span>
+    </div>
+  </div>
+
+</body>
+</html>
